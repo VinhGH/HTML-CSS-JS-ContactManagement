@@ -1,0 +1,638 @@
+/* ===========================================================
+   🎨 RESET TOÀN CỤC & FONT CHÍNH
+   - Reset margin/padding
+   - Dùng font Inter, giao diện sạch
+=========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #111;
+  padding: 40px;
+}
+
+/* ===========================================================
+   🧱 MAIN WRAPPER
+   - Căn giữa nội dung
+   - Giữ chiều cao tối thiểu full viewport
+=========================================================== */
+main {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.max-w-6xl {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ===========================================================
+   🏷️ HEADER CHÍNH (Tiêu đề + mô tả)
+=========================================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111;
+}
+
+.header p {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* ===========================================================
+   ➕ BUTTON "THÊM DANH BẠ"
+   - Nút chính màu đen
+   - Có icon SVG nhỏ bên trái
+=========================================================== */
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #111;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-add:hover {
+  background-color: #333;
+}
+
+.btn-add svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===========================================================
+   🔍 KHUNG TÌM KIẾM
+   - Input + icon search
+   - Có border, bo góc, padding đều
+=========================================================== */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 24px;
+}
+
+.search-box svg {
+  width: 18px;
+  height: 18px;
+  color: #9ca3af;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 15px;
+  color: #111;
+}
+
+.search-box input::placeholder {
+  color: #9ca3af;
+}
+
+/* ===========================================================
+   🚫 TRẠNG THÁI TRỐNG (Không có danh bạ)
+=========================================================== */
+.empty-state {
+  height: 260px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  background: #fff;
+}
+
+/* ===========================================================
+   🪟 POPUP OVERLAY (Lớp nền mờ đen khi mở modal)
+=========================================================== */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 40;
+}
+#overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===========================================================
+   🧭 MODAL THÊM DANH BẠ (#modal-add-contact)
+   - Cửa sổ trung tâm màn hình
+   - Animation phóng to nhẹ
+=========================================================== */
+#modal-add-contact {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 520px;
+  padding: 28px 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 50;
+}
+#modal-add-contact.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ===========================================================
+   🏷️ HEADER TRONG MODAL (Tiêu đề + mô tả nhỏ)
+=========================================================== */
+#modal-add-contact .modal-header {
+  margin-bottom: 18px;
+}
+#modal-add-contact h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 6px;
+}
+#modal-add-contact p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ===========================================================
+   🧾 FORM TRONG MODAL (Label + Input + Textarea)
+=========================================================== */
+#modal-add-contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#modal-add-contact label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #111;
+  display: block;
+}
+#modal-add-contact input,
+#modal-add-contact textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  outline: none;
+  transition: all 0.2s ease;
+}
+#modal-add-contact input:focus,
+#modal-add-contact textarea:focus {
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.25);
+  background-color: #fff;
+}
+#modal-add-contact input::placeholder,
+#modal-add-contact textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* ===========================================================
+   🎛️ BUTTON TRONG MODAL (Hủy / Thêm)
+=========================================================== */
+#modal-add-contact .flex {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+#modal-add-contact .btn-cancel,
+#modal-add-contact .btn-add {
+  flex: 1;
+  height: 42px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  justify-content: center;
+}
+#modal-add-contact .btn-cancel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #111;
+}
+#modal-add-contact .btn-cancel:hover {
+  background: #f3f4f6;
+}
+#modal-add-contact .btn-add {
+  background: #111;
+  color: #fff;
+  border: none;
+}
+#modal-add-contact .btn-add:hover {
+  background: #000;
+}
+
+/* ===========================================================
+   ❌ NÚT ĐÓNG (X) TRÊN GÓC MODAL
+=========================================================== */
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+.dialog-close:hover {
+  opacity: 1;
+}
+
+/* ===========================================================
+   💫 ANIMATION CHO POPUP
+=========================================================== */
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+#modal-add-contact.show {
+  animation: popup 0.3s ease;
+}
+
+/* ===========================================================
+   🚨 VALIDATION STYLE (Đỏ khi lỗi)
+=========================================================== */
+.input-error {
+  border-color: #ef4444 !important;
+  background-color: #fffafa;
+}
+.error-message {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ===========================================================
+   🧩 CARD DANH BẠ
+   - Bo góc, đổ bóng, padding
+=========================================================== */
+.bg-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 22px 28px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+  width: 380px;
+}
+.bg-card:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+/* ===========================================================
+   🏷️ TÊN NGƯỜI DÙNG TRONG CARD
+=========================================================== */
+.bg-card .font-semibold {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 14px;
+  text-transform: capitalize;
+}
+
+/* ===========================================================
+   📞 HÀNG THÔNG TIN (SĐT, EMAIL, ĐỊA CHỈ)
+=========================================================== */
+.bg-card .text-muted-foreground {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.bg-card .text-muted-foreground svg {
+  width: 15px;
+  height: 15px;
+  color: #6b7280;
+  stroke-width: 1.6;
+  position: relative;
+  top: 1px;
+  flex-shrink: 0;
+}
+
+/* ===========================================================
+   ✏️ NÚT SỬA & XÓA (NẰM NGANG)
+=========================================================== */
+.bg-card .mt-4 {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  width: 100%;
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+}
+.bg-card .btn-edit,
+.bg-card .btn-delete {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+  padding: 0 36px;
+}
+.bg-card .btn-edit {
+  color: #111;
+}
+.bg-card .btn-edit:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+.bg-card .btn-delete {
+  color: #ef4444;
+  border-color: #fca5a5;
+}
+.bg-card .btn-delete:hover {
+  background: #fef2f2;
+  border-color: #ef4444;
+}
+
+/* ===========================================================
+   🗑️ POPUP XÓA DANH BẠ TÙY CHỈNH
+=========================================================== */
+.delete-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+.delete-popup.show {
+  display: flex;
+}
+.delete-popup .popup-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 32px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: popupScale 0.25s ease;
+}
+.delete-popup h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 12px;
+}
+.delete-popup p {
+  color: #6b7280;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+.delete-popup .popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.delete-popup .btn-cancel,
+.delete-popup .btn-danger {
+  flex: 1;
+  height: 44px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.delete-popup .btn-cancel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #111;
+}
+.delete-popup .btn-cancel:hover {
+  background: #f3f4f6;
+}
+.delete-popup .btn-danger {
+  background: #ef4444;
+  border: none;
+  color: #fff;
+}
+.delete-popup .btn-danger:hover {
+  background: #dc2626;
+}
+@keyframes popupScale {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===========================================================
+   ✏️ MODAL SỬA DANH BẠ (#modal-edit-contact)
+   - Dùng lại style của modal thêm
+   - Thay nút Thêm → Cập nhật
+=========================================================== */
+#modal-add-contact,
+#modal-edit-contact {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 520px;
+  padding: 28px 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 60;
+}
+#modal-add-contact.show,
+#modal-edit-contact.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+#modal-add-contact .modal-header,
+#modal-edit-contact .modal-header {
+  margin-bottom: 18px;
+}
+#modal-add-contact h2,
+#modal-edit-contact h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 6px;
+}
+#modal-add-contact p,
+#modal-edit-contact p {
+  font-size: 14px;
+  color: #6b7280;
+}
+#modal-add-contact form,
+#modal-edit-contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#modal-add-contact label,
+#modal-edit-contact label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #111;
+  display: block;
+}
+#modal-add-contact input,
+#modal-add-contact textarea,
+#modal-edit-contact input,
+#modal-edit-contact textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  outline: none;
+  transition: all 0.2s ease;
+}
+#modal-add-contact input:focus,
+#modal-add-contact textarea:focus,
+#modal-edit-contact input:focus,
+#modal-edit-contact textarea:focus {
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.25);
+  background-color: #fff;
+}
+#modal-add-contact .flex,
+#modal-edit-contact .flex {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+#modal-add-contact .btn-cancel,
+#modal-add-contact .btn-add,
+#modal-edit-contact .btn-cancel,
+#modal-edit-contact .btn-add {
+  flex: 1;
+  height: 42px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  justify-content: center;
+}
+#modal-add-contact .btn-cancel,
+#modal-edit-contact .btn-cancel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  color: #111;
+}
+#modal-add-contact .btn-cancel:hover,
+#modal-edit-contact .btn-cancel:hover {
+  background: #f3f4f6;
+}
+#modal-add-contact .btn-add,
+#modal-edit-contact .btn-add {
+  background: #111;
+  color: #fff;
+  border: none;
+}
+#modal-add-contact .btn-add:hover,
+#modal-edit-contact .btn-add:hover {
+  background: #000;
+}
+#modal-add-contact .dialog-close,
+#modal-edit-contact .dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+#modal-add-contact .dialog-close:hover,
+#modal-edit-contact .dialog-close:hover {
+  opacity: 1;
+}
+
+/* Animation cho cả 2 modal */
+#modal-add-contact.show,
+#modal-edit-contact.show {
+  animation: popup 0.3s ease;
+}
+

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Danh Bạ</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <main class="min-h-screen bg-background p-6 md:p-8">
+    <div class="mx-auto max-w-6xl">
+      <!-- ===== HEADER ===== -->
+      <div class="header">
+        <div>
+          <h1 class="text-3xl font-bold text-foreground">Quản Lý Danh Bạ</h1>
+          <p class="mt-2 text-muted-foreground">
+            Quản lý và tổ chức danh bạ của bạn một cách dễ dàng
+          </p>
+        </div>
+
+        <!-- 🟢 Nút mở modal thêm -->
+        <button id="open-modal" class="btn-add" data-slot="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="M12 5v14"></path>
+          </svg>
+          Thêm Danh Bạ
+        </button>
+      </div>
+
+      <!-- ===== SEARCH BOX ===== -->
+      <div class="search-box">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="search-input" type="text" placeholder="Tìm kiếm theo tên, số điện thoại hoặc email..." />
+      </div>
+
+      <!-- ===== EMPTY STATE ===== -->
+      <div class="empty-state">
+        <p>Chưa có danh bạ nào. Hãy thêm danh bạ mới!</p>
+      </div>
+
+      <!-- ===== DANH SÁCH DANH BẠ ===== -->
+      <div id="contact-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6"></div>
+    </div>
+  </main>
+
+  <!-- ===== POPUP XÁC NHẬN XÓA ===== -->
+  <div id="delete-popup" class="delete-popup">
+    <div class="popup-content">
+      <h3>Xác Nhận Xóa</h3>
+      <p>Bạn có chắc muốn xóa danh bạ này không? Hành động này không thể hoàn tác.</p>
+      <div class="popup-actions">
+        <button id="cancel-delete" class="btn-cancel">Hủy</button>
+        <button id="confirm-delete" class="btn-danger">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OVERLAY ===== -->
+  <div id="overlay"></div>
+
+  <!-- ===== MODAL: THÊM DANH BẠ ===== -->
+  <div role="dialog" id="modal-add-contact" class="modal" tabindex="-1">
+    <div class="modal-header">
+      <h2 id="modal-title" class="text-lg font-semibold">Thêm Danh Bạ Mới</h2>
+      <p id="modal-description" class="text-muted-foreground text-sm">
+        Nhập thông tin danh bạ mới
+      </p>
+    </div>
+
+    <form id="form-add-contact" class="space-y-4">
+      <div class="space-y-2">
+        <label for="name">Họ Tên *</label>
+        <input id="name" placeholder="Nhập họ tên" name="name" />
+      </div>
+
+      <div class="space-y-2">
+        <label for="phone">Số Điện Thoại *</label>
+        <input id="phone" placeholder="Nhập số điện thoại (vd: +84912345678)" name="phone" />
+      </div>
+
+      <div class="space-y-2">
+        <label for="email">Email *</label>
+        <input id="email" placeholder="Nhập email" type="email" name="email" />
+      </div>
+
+      <div class="space-y-2">
+        <label for="address">Địa Chỉ</label>
+        <textarea id="address" placeholder="Nhập địa chỉ (tùy chọn)" name="address" rows="3"></textarea>
+      </div>
+
+      <div class="flex gap-2 pt-4">
+        <button type="button" id="btn-cancel" class="btn-cancel">Hủy</button>
+        <button type="submit" id="btn-submit" class="btn-add">Thêm</button>
+      </div>
+    </form>
+
+    <!-- Nút đóng -->
+    <button type="button" id="close-modal" class="dialog-close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===== MODAL: CHỈNH SỬA DANH BẠ ===== -->
+  <div role="dialog" id="modal-edit-contact" class="modal" tabindex="-1">
+    <div class="modal-header">
+      <h2 class="text-lg font-semibold">Chỉnh Sửa Danh Bạ</h2>
+      <p class="text-muted-foreground text-sm">Cập nhật thông tin danh bạ của bạn</p>
+    </div>
+
+    <form id="form-edit-contact" class="space-y-4">
+      <div class="space-y-2">
+        <label for="edit-name">Họ Tên *</label>
+        <input id="edit-name" placeholder="Nhập họ tên" name="edit-name" />
+      </div>
+
+      <div class="space-y-2">
+        <label for="edit-phone">Số Điện Thoại *</label>
+        <input id="edit-phone" placeholder="Nhập số điện thoại (vd: +84912345678)" name="edit-phone" />
+      </div>
+
+      <div class="space-y-2">
+        <label for="edit-email">Email *</label>
+        <input id="edit-email" placeholder="Nhập email" type="email" name="edit-email" />
+      </div>
+
+      <div class="space-y-2">
+        <label for="edit-address">Địa Chỉ</label>
+        <textarea id="edit-address" placeholder="Nhập địa chỉ (tùy chọn)" name="edit-address" rows="3"></textarea>
+      </div>
+
+      <div class="flex gap-2 pt-4">
+        <button type="button" id="btn-edit-cancel" class="btn-cancel">Hủy</button>
+        <button type="submit" id="btn-update" class="btn-add">Cập Nhật</button>
+      </div>
+    </form>
+
+    <!-- Nút đóng -->
+    <button type="button" id="close-edit-modal" class="dialog-close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===== SCRIPT ===== -->
+  <script src="./script.js"></script>
+</body>
+
+</html>
